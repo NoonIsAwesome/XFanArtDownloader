@@ -236,18 +236,20 @@ class MainLanguageTests(unittest.TestCase):
                 self.assertEqual(window.warp_proxy_port_input.value(), 40000)
                 window.close()
 
-    def test_reply_option_defaults_on_and_persists_without_relaxing_other_source_controls(self):
+    def test_reply_option_defaults_off_and_explicit_opt_in_persists_without_relaxing_other_source_controls(self):
         window = self.make_window()
         window.hashtag_input.setText("#chosen_art")
-        self.assertTrue(window.reply_media_checkbox.isChecked())
-        self.assertTrue(window.snapshot_options().include_author_replies)
-        window.reply_media_checkbox.setChecked(False)
+        # 3.0.0.1 起留言補抓須主動開啟；儲存後的選擇仍應跨重啟保留。
+        # Since 3.0.0.1, reply backfill is opt-in and an explicit choice survives restarts.
+        self.assertFalse(window.reply_media_checkbox.isChecked())
+        self.assertFalse(window.snapshot_options().include_author_replies)
+        window.reply_media_checkbox.setChecked(True)
         window._save_settings()
-        self.assertIs(json.loads(window.settings_file.read_text(encoding="utf-8"))["include_author_replies"], False)
+        self.assertIs(json.loads(window.settings_file.read_text(encoding="utf-8"))["include_author_replies"], True)
         reopened = main.TwitterDownloader(show_notice=False,base_dir=self.root)
         self.windows.append(reopened)
-        self.assertFalse(reopened.reply_media_checkbox.isChecked())
-        self.assertFalse(reopened.snapshot_options().include_author_replies)
+        self.assertTrue(reopened.reply_media_checkbox.isChecked())
+        self.assertTrue(reopened.snapshot_options().include_author_replies)
         self.assertTrue(reopened.author_media_checkbox.isChecked())
 
     def test_standard_dialog_palette_matches_app_theme_instead_of_os_theme(self):
