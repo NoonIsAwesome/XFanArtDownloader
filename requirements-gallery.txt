@@ -1,3 +1,5 @@
 # Independent GPL-2.0-only extractor process. Never import it into the GUI.
-gallery-dl==1.32.16
+# X 的網頁啟動檔與 API 會變動；此版本已通過本專案的小量實測。
+# X bootstrap assets and APIs change; this pinned version passed bounded live checks.
+gallery-dl==1.32.21
 PySocks==1.7.1

@@ -13,8 +13,8 @@ $publisherLibraryOnly = $LibraryOnly
 $LibraryOnly = $publisherLibraryOnly
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-$script:R2ReleasePrefix = 'fanart-downloader/3.0.0.1/'
-$script:R2ReleaseExeSha256 = '5d4598dfc803aeed294d4e801120fd1e175e814875e40e6504025e4f54478413'
+$script:R2ReleasePrefix = 'fanart-downloader/3.0.0.2/'
+$script:R2ReleaseExeSha256 = '9c134cf6bb3977f8082e393abe4a7d192d89c2ac8d2cdeae4810db57222784f3'
 $script:R2ReleaseNames = @('XFanArtDownloader.exe', 'SHA256SUMS.txt', 'LICENSE', 'THIRD_PARTY_NOTICES.txt')
 
 function Get-R2HexHash([byte[]]$Bytes) {

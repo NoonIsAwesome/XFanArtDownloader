@@ -440,7 +440,10 @@ class EngineTests(unittest.TestCase):
         source = Source(lambda url: [media("1000", tags=["other"]),
                         media("1009", when="2026-10-15T15:59:59Z"), media(), media(num=2), media("1002")]
                         if "/search?" in url else [media("2001")])
-        result = self.run_engine(source, limit_count=1, authors=("artista",), since=date(2026, 10, 16))
+        # 此案例只測日期與配額；固定單次查詢，避免今天的日期增加無關搜尋區段。
+        # Test date gating and quota in one query, independent of today's window count.
+        result = self.run_engine(source, limit_count=1, authors=("artista",),
+                                 since=date(2026, 10, 16), date_window_search=False)
         self.assertEqual((result.search_posts, result.posts, result.downloaded, result.filtered), (1, 2, 3, 2))
 
     def test_user_stop_still_stops_author_work_after_search_quota(self):
